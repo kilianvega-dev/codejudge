@@ -1,0 +1,10 @@
+[project]
+name = "codejudge"
+version = "0.1.0"
+description = "Run pytest against AI-written solutions and compare them."
+requires-python = ">=3.12"
+dependencies = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--ignore=tests/fixtures"
