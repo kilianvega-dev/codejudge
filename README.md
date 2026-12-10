@@ -39,7 +39,7 @@ The same data is written as JSON for anything that wants to consume it.
 Requires Python 3.12+ and pytest.
 
 ```bash
-git clone <this repo> && cd codejudge
+git clone https://github.com/kilianvega-dev/codejudge.git && cd codejudge
 pip install pytest
 python -m codejudge run parse_duration           # default timeout: 10 s per solution
 python -m codejudge run split_csv_line --timeout 5
