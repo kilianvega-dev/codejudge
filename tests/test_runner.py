@@ -53,3 +53,14 @@ def test_runs_in_temp_dir():
     assert r.status == "passed"
     assert not (Path.cwd() / "leak.txt").exists()
     assert not (SOLUTIONS / "leak.txt").exists()
+
+
+def test_silent_exit_still_explains_crash():
+    r = run("fixture_os_exit")
+    assert r.status == "crash" and "no report" in r.error
+
+
+def test_ignores_ambient_pytest_options(monkeypatch):
+    monkeypatch.setenv("PYTEST_ADDOPTS", "--collect-only")
+    r = run("fixture_correct")
+    assert (r.status, r.total) == ("passed", 3)

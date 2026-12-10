@@ -64,6 +64,10 @@ A test suite that passes everything proves nothing. For each task, the project's
 
 Both live in `tests/fixtures/` and are labelled as fixtures. They are never presented as model output.
 
+## How the answers were collected
+
+Same method for every model and task: a new chat with no custom instructions, the full `task.md` pasted as the only message, and the **first answer** saved unchanged as `solutions/<task>/<model>.py`. No retries, no follow-up hints, no fixing obvious mistakes. The only added line is a header comment with the model, where it was used and the date.
+
 ## Results
 
 <!-- RESULTS: run `python -m codejudge run <task>` for each task and paste the summary table from each reports/<task>.md here. Add model name, version and the date you collected the answers. -->

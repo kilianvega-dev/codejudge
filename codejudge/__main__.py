@@ -13,7 +13,7 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run", help="evaluate every solution of a task")
     run.add_argument("task", help="folder name under tasks/")
-    run.add_argument("--timeout", type=float, default=10.0, help="seconds per solution (default: 10)")
+    run.add_argument("--timeout", type=float, default=10.0, help="seconds per solution, including ~1 s of pytest startup (default: 10)")
     args = parser.parse_args(argv)
 
     task_dir = Path("tasks") / args.task
