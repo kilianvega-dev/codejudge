@@ -1,0 +1,36 @@
+{
+  "task": "split_csv_line",
+  "timeout_s": 10.0,
+  "results": [
+    {
+      "model": "chatgpt",
+      "status": "passed",
+      "passed": 18,
+      "failed": 0,
+      "duration_s": 0.88,
+      "failures": [],
+      "error": null,
+      "total": 18
+    },
+    {
+      "model": "claude",
+      "status": "passed",
+      "passed": 18,
+      "failed": 0,
+      "duration_s": 0.91,
+      "failures": [],
+      "error": null,
+      "total": 18
+    },
+    {
+      "model": "gemini",
+      "status": "passed",
+      "passed": 18,
+      "failed": 0,
+      "duration_s": 0.9,
+      "failures": [],
+      "error": null,
+      "total": 18
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "task": "parse_duration",
+  "timeout_s": 10.0,
+  "results": [
+    {
+      "model": "chatgpt",
+      "status": "failed",
+      "passed": 19,
+      "failed": 4,
+      "duration_s": 1.11,
+      "failures": [
+        {
+          "test": "test_valid[hours-minutes]",
+          "message": "ValueError: Invalid duration",
+          "trace": "           ^^^^^^^^^^^^^^^^^^^^\n        expected   = 5400\n        text       = '1h30m'\nsolution.py:22: in parse_duration\n    raise ValueError(\"Invalid duration\")\nE   ValueError: Invalid duration\n        last_order = 1\n        match      = <re.Match object; span=(2, 5), match='30m'>\n        number     = '1'\n        order      = 1\n        pattern    = re.compile('([0-9]+)([dhms])')\n        text       = '30m'\n        total      = 3600\n        unit       = 'h'\n        units      = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}"
+        },
+        {
+          "test": "test_valid[days-hours-spaced]",
+          "message": "ValueError: Invalid duration",
+          "trace": "           ^^^^^^^^^^^^^^^^^^^^\n        expected   = 187200\n        text       = '2d 4h'\nsolution.py:22: in parse_duration\n    raise ValueError(\"Invalid duration\")\nE   ValueError: Invalid duration\n        last_order = 0\n        match      = <re.Match object; span=(3, 5), match='4h'>\n        number     = '2'\n        order      = 0\n        pattern    = re.compile('([0-9]+)([dhms])')\n        text       = '4h'\n        total      = 172800\n        unit       = 'd'\n        units      = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}"
+        },
+        {
+          "test": "test_valid[all-units]",
+          "message": "ValueError: Invalid duration",
+          "trace": "           ^^^^^^^^^^^^^^^^^^^^\n        expected   = 90061\n        text       = '1d1h1m1s'\nsolution.py:22: in parse_duration\n    raise ValueError(\"Invalid duration\")\nE   ValueError: Invalid duration\n        last_order = 0\n        match      = <re.Match object; span=(2, 4), match='1h'>\n        number     = '1'\n        order      = 0\n        pattern    = re.compile('([0-9]+)([dhms])')\n        text       = '1h1m1s'\n        total      = 86400\n        unit       = 'd'\n        units      = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}"
+        },
+        {
+          "test": "test_valid[skip-middle-units]",
+          "message": "ValueError: Invalid duration",
+          "trace": "           ^^^^^^^^^^^^^^^^^^^^\n        expected   = 86405\n        text       = '1d5s'\nsolution.py:22: in parse_duration\n    raise ValueError(\"Invalid duration\")\nE   ValueError: Invalid duration\n        last_order = 0\n        match      = <re.Match object; span=(2, 4), match='5s'>\n        number     = '1'\n        order      = 0\n        pattern    = re.compile('([0-9]+)([dhms])')\n        text       = '5s'\n        total      = 86400\n        unit       = 'd'\n        units      = {'d': 86400, 'h': 3600, 'm': 60, 's': 1}"
+        }
+      ],
+      "error": null,
+      "total": 23
+    },
+    {
+      "model": "claude",
+      "status": "passed",
+      "passed": 23,
+      "failed": 0,
+      "duration_s": 0.95,
+      "failures": [],
+      "error": null,
+      "total": 23
+    },
+    {
+      "model": "gemini",
+      "status": "failed",
+      "passed": 20,
+      "failed": 3,
+      "duration_s": 1.08,
+      "failures": [
+        {
+          "test": "test_valid[hours-minutes]",
+          "message": "ValueError: Invalid duration: '1h30m'",
+          "trace": "test_solution.py:37: in test_valid\n    assert parse_duration(text) == expected\n           ^^^^^^^^^^^^^^^^^^^^\n        expected   = 5400\n        text       = '1h30m'\nsolution.py:28: in parse_duration\n    raise ValueError(f\"Invalid duration: {text!r}\")\nE   ValueError: Invalid duration: '1h30m'\n        text       = '1h30m'"
+        },
+        {
+          "test": "test_valid[all-units]",
+          "message": "ValueError: Invalid duration: '1d1h1m1s'",
+          "trace": "test_solution.py:37: in test_valid\n    assert parse_duration(text) == expected\n           ^^^^^^^^^^^^^^^^^^^^\n        expected   = 90061\n        text       = '1d1h1m1s'\nsolution.py:28: in parse_duration\n    raise ValueError(f\"Invalid duration: {text!r}\")\nE   ValueError: Invalid duration: '1d1h1m1s'\n        text       = '1d1h1m1s'"
+        },
+        {
+          "test": "test_valid[skip-middle-units]",
+          "message": "ValueError: Invalid duration: '1d5s'",
+          "trace": "test_solution.py:37: in test_valid\n    assert parse_duration(text) == expected\n           ^^^^^^^^^^^^^^^^^^^^\n        expected   = 86405\n        text       = '1d5s'\nsolution.py:28: in parse_duration\n    raise ValueError(f\"Invalid duration: {text!r}\")\nE   ValueError: Invalid duration: '1d5s'\n        text       = '1d5s'"
+        }
+      ],
+      "error": null,
+      "total": 23
+    }
+  ]
+}

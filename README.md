@@ -3,10 +3,11 @@
 Give the same programming task to several AI models, run the same pytest suite against each answer, and get a report that shows who failed, on which input, and why.
 
 ```
-$ python -m codejudge run merge_intervals
-model_a: PASSED (16/16, 0.71 s)
-model_b: FAILED (11/16, 0.94 s)
-Reports: reports/merge_intervals.md, reports/merge_intervals.json
+$ python -m codejudge run parse_duration
+chatgpt: FAILED (19/23, 1.11 s)
+claude: PASSED (23/23, 0.95 s)
+gemini: FAILED (20/23, 1.08 s)
+Reports: reports/parse_duration.md, reports/parse_duration.json
 ```
 
 ## Why
@@ -70,15 +71,28 @@ Same method for every model and task: a new chat with no custom instructions, th
 
 ## Results
 
-<!-- RESULTS: run `python -m codejudge run <task>` for each task and paste the summary table from each reports/<task>.md here. Add model name, version and the date you collected the answers. -->
+Collected on 2026-12-10. Each model got each `task.md` once, in a new chat, and its first answer is in `solutions/`. Full reports, with every failing case and trace, are in [`reports/`](reports/).
 
-_Pending: results from real model answers._
+| Model | How it was asked | parse_duration | merge_intervals | split_csv_line |
+|---|---|---|---|---|
+| ChatGPT | chatgpt.com, free tier, logged out (model not shown) | ❌ 19/23 | ✅ 16/16 | ✅ 18/18 |
+| Gemini | gemini.google.com, free tier, logged out, "Automático" mode | ❌ 20/23 | ✅ 16/16 | ✅ 18/18 |
+| Claude Sonnet 5.5 | Claude Code subagent with a fresh context and no tools | ✅ 23/23 | ✅ 16/16 | ✅ 18/18 |
 
-## My take
+Caveats: three answers per model is an anecdote, not a benchmark, and chat models change without notice. Claude was not asked through the claude.ai chat, so its setup differs from the other two. The tasks and tests were written with help from a Claude model, which may favor Claude's answers.
 
-<!-- KILIAN: your own opinion. What surprised you, which mistakes repeated across models, which failure would have reached production unnoticed, and what you would test next. Write it in your own words. -->
+## What I found
 
-_Pending._
+**Two of three models failed the first example in their own prompt.** `parse_duration("1h30m")` should return 5400, and the prompt says so in its examples. ChatGPT and Gemini both raise `ValueError` on it, for different reasons:
+
+- ChatGPT loops over `pattern.finditer(text)` while reassigning `text` to the unconsumed rest inside the loop. The iterator keeps reading the original string, so the "is there junk before this match?" check compares positions in one string against the other. Any duration with more than one group fails (`"1h30m"`, `"2d 4h"`, `"1d1h1m1s"`). Single-group inputs like `"45s"` pass, which is exactly the case a quick manual check would try.
+- Gemini validates with a full-string regex that requires *at least one* space between groups (`[ \t...]+` instead of `*`). `"1h 30m"` works; `"1h30m"` doesn't. The rule "spaces between groups are allowed" turned into "spaces are required".
+
+Both answers handled every invalid input correctly (signs, decimals, repeated or out-of-order units, the non-ASCII digit). They were strict in the right places and wrong on the happy path, which is the opposite of what I expected.
+
+**The classic problems were solved by everyone.** Interval merging and CSV splitting are common interview questions, and all three models passed every edge case, including the ones I added to catch typical slips (a nested interval followed by a longer one, a quote in the middle of a field, text after a closing quote). The hand-written buggy fixtures prove the tests can catch those slips; these models just didn't make them.
+
+**What I would test next:** inputs the prompt is silent about. Claude's `parse_duration` uses `\s*`, so it accepts tabs, newlines and non-ASCII spaces between groups; my tests never check that, and the prompt only says "spaces". A spec gap like that is where real bugs hide.
 
 ## How it works
 

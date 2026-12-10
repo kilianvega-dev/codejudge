@@ -1,0 +1,36 @@
+{
+  "task": "merge_intervals",
+  "timeout_s": 10.0,
+  "results": [
+    {
+      "model": "chatgpt",
+      "status": "passed",
+      "passed": 16,
+      "failed": 0,
+      "duration_s": 0.84,
+      "failures": [],
+      "error": null,
+      "total": 16
+    },
+    {
+      "model": "claude",
+      "status": "passed",
+      "passed": 16,
+      "failed": 0,
+      "duration_s": 0.92,
+      "failures": [],
+      "error": null,
+      "total": 16
+    },
+    {
+      "model": "gemini",
+      "status": "passed",
+      "passed": 16,
+      "failed": 0,
+      "duration_s": 0.91,
+      "failures": [],
+      "error": null,
+      "total": 16
+    }
+  ]
+}
