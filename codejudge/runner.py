@@ -48,7 +48,7 @@ def run_solution(task_dir: Path, solution: Path, timeout: float = 10.0) -> Resul
         xml_path = work / "report.xml"
         cmd = [
             sys.executable, "-m", "pytest", "-q", "--tb=short",
-            "-p", "no:cacheprovider", "--rootdir", str(work),
+            "--showlocals", "-p", "no:cacheprovider", "--rootdir", str(work),
             "--junitxml", str(xml_path),
         ]
         start = time.perf_counter()

@@ -23,6 +23,7 @@ def test_wrong_reports_failing_case():
     assert r.failures[0].test == "test_signs[negatives]"
     assert "assert 5 == -5" in r.failures[0].message
     assert "add(-2, -3)" in r.failures[0].trace
+    assert "a          = -2" in r.failures[0].trace  # test locals make the case reproducible
 
 
 def test_timeout_does_not_block():
